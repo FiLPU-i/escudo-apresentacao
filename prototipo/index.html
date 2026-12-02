@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Escudo — Protótipo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+
+    <!-- 1. SPLASH SCREEN -->
+    <section id="screen-splash" class="screen screen-splash active">
+      <div class="splash-content">
+        <div class="app-icon-preview">
+          <svg viewBox="0 0 64 64" class="shield-svg" aria-hidden="true">
+            <path d="M32 6L10 15v15c0 14.5 9.4 27.6 22 31 12.6-3.4 22-16.5 22-31V15L32 6z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M23 33l6 6 12-14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1 class="splash-title">Escudo</h1>
+        <div class="spinner spinner-light"></div>
+      </div>
+    </section>
+
+    <!-- 2. ONBOARDING (PRIMEIRA ABERTURA) -->
+    <section id="screen-onboarding" class="screen">
+      <div class="center-block">
+        <div class="badge-icon">
+          <svg viewBox="0 0 64 64" class="shield-svg-small" aria-hidden="true">
+            <path d="M32 6L10 15v15c0 14.5 9.4 27.6 22 31 12.6-3.4 22-16.5 22-31V15L32 6z" fill="#1565c0" fill-opacity="0.12" stroke="#1565c0" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M23 33l6 6 12-14" fill="none" stroke="#1565c0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>Bem-vindo ao Escudo</h2>
+        <p class="subtitle">
+          Avalie a postura de segurança do seu Android de forma rápida e local.
+        </p>
+        <ul class="info-list">
+          <li><strong>Sem permissões:</strong> lê apenas informações básicas do sistema.</li>
+          <li><strong>100% offline:</strong> nenhum dado sai do seu aparelho.</li>
+          <li><strong>Orientações claras:</strong> mostra o que ajustar, sem alterar nada sozinho.</li>
+        </ul>
+      </div>
+      <button id="btn-onboarding-next" class="btn-primary">Entendi, continuar</button>
+    </section>
+
+    <!-- 3. TELA INICIAL -->
+    <section id="screen-home" class="screen">
+      <header class="top-bar">
+        <span class="brand">Escudo</span>
+        <button id="btn-open-menu" class="icon-btn" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <div class="center-block">
+        <button id="btn-start-scan" class="scan-circle-btn">
+          <svg viewBox="0 0 64 64" class="shield-svg" aria-hidden="true">
+            <path d="M32 6L10 15v15c0 14.5 9.4 27.6 22 31 12.6-3.4 22-16.5 22-31V15L32 6z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M39.5 37.5 A8.75 8.75 0 1 1 39.5 28.5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+            <polyline points="35.3,28.5 39.5,28.5 39.5,24.3" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Analisar</span>
+        </button>
+        <p class="hint">Toque para verificar os 6 pontos de segurança do aparelho.</p>
+      </div>
+
+      <div class="home-footer">
+        <div id="last-scan-card" class="last-scan-card">
+          <span class="last-scan-dot" id="last-scan-dot"></span>
+          <div class="last-scan-info">
+            <span class="last-scan-label">Última análise</span>
+            <span class="last-scan-value" id="last-scan-value">Ainda não analisado</span>
+          </div>
+        </div>
+
+        <div class="trust-badges">
+          <span>6 pontos</span>
+          <span>•</span>
+          <span>100% offline</span>
+          <span>•</span>
+          <span>0 permissões</span>
+        </div>
+
+        <div class="demo-bar">
+          <span class="demo-label">Simular cenário (protótipo):</span>
+          <div class="demo-pills">
+            <button class="pill active" data-scenario="seguro">Seguro</button>
+            <button class="pill" data-scenario="atencao">Atenção</button>
+            <button class="pill" data-scenario="critico">Crítico</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VARREDURA ANIMADA (6 ETAPAS) -->
+    <section id="screen-scanning" class="screen">
+      <header class="top-bar">
+        <span class="brand">Analisando aparelho...</span>
+      </header>
+
+      <div class="scan-list-wrapper">
+        <p class="subtitle">Verificando postura de segurança:</p>
+        <ul id="scan-steps" class="scan-steps"></ul>
+      </div>
+    </section>
+
+    <!-- 5. RESULTADO -->
+    <section id="screen-result" class="screen">
+      <header class="top-bar">
+        <span class="brand">Resultado</span>
+        <button id="btn-back-home" class="btn-text">Início</button>
+      </header>
+
+      <div class="result-scroll">
+        <div id="score-gauge" class="score-gauge seguro">
+          <div class="ring-container">
+            <svg class="score-ring" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="ring-bg" cx="80" cy="80" r="68"></circle>
+              <circle id="ring-progress" class="ring-progress" cx="80" cy="80" r="68"></circle>
+            </svg>
+            <div class="ring-center">
+              <span id="result-score" class="score-number">100</span>
+              <span class="score-max">/100</span>
+            </div>
+          </div>
+          <span id="result-level" class="level-chip">SEGURO</span>
+        </div>
+
+        <div id="findings-container" class="findings-list"></div>
+      </div>
+
+      <button id="btn-rescan" class="btn-primary">Analisar novamente</button>
+    </section>
+
+    <!-- MENU LATERAL (☰) -->
+    <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true">
+      <aside class="drawer" role="dialog" aria-modal="true" aria-label="Menu do Escudo">
+        <div class="drawer-header">
+          <span class="brand">Menu</span>
+          <button id="btn-close-menu" class="icon-btn" aria-label="Fechar menu">✕</button>
+        </div>
+
+        <nav class="drawer-nav">
+          <button id="menu-faq" class="drawer-item">
+            <span class="drawer-icon">?</span>
+            <div>
+              <strong>Perguntas frequentes</strong>
+              <small>Como funciona a análise local</small>
+            </div>
+          </button>
+
+          <button id="menu-about" class="drawer-item">
+            <span class="drawer-icon">i</span>
+            <div>
+              <strong>Sobre o Escudo</strong>
+              <small>Versão e informações do projeto</small>
+            </div>
+          </button>
+        </nav>
+
+        <div class="drawer-footer">
+          Versão 0.1 · 100% local
+        </div>
+      </aside>
+    </div>
+
+    <!-- GAVETA (BOTTOM SHEET) DE COMO RESOLVER -->
+    <div id="sheet-overlay" class="sheet-overlay" aria-hidden="true">
+      <div id="bottom-sheet" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-handle"></div>
+        <span id="sheet-severity" class="finding-severity"></span>
+        <h3 id="sheet-title" class="sheet-title"></h3>
+
+        <div class="sheet-section">
+          <span class="sheet-label">Por que isso é um risco</span>
+          <p id="sheet-why" class="sheet-text"></p>
+        </div>
+
+        <div class="sheet-section">
+          <span class="sheet-label">Como resolver</span>
+          <ol id="sheet-steps" class="sheet-steps"></ol>
+        </div>
+
+        <div class="sheet-actions">
+          <button id="sheet-action-btn" class="btn-primary hidden">Abrir configurações</button>
+          <button id="sheet-close-btn" class="btn-secondary">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAVETA INFORMATIVA (FAQ / SOBRE) -->
+    <div id="info-overlay" class="sheet-overlay" aria-hidden="true">
+      <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="info-title">
+        <div class="sheet-handle"></div>
+        <h3 id="info-title" class="sheet-title"></h3>
+        <div id="info-body" class="info-body"></div>
+        <button id="info-close-btn" class="btn-secondary">Fechar</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
