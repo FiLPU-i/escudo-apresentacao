@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Escudo — Apresentação do Projeto</title>
+  <title>Escudo — Equipe Tron · SELDON</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- NAVEGAÇÃO FIXA -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#capa" class="nav-brand">
@@ -19,22 +18,22 @@
         <span>Escudo</span>
       </a>
       <nav class="nav-links">
-        <a href="#problema">Problema</a>
+        <a href="#problema">Regras</a>
+        <a href="#mercado">Mercado</a>
         <a href="#arquitetura">Arquitetura</a>
         <a href="#codigo">Código</a>
-        <a href="#prototipo">UX &amp; Protótipo</a>
+        <a href="#prototipo">Protótipo</a>
         <a href="#app-real">App Real</a>
-        <a href="#time">Time</a>
+        <a href="#time">Equipe</a>
       </nav>
     </div>
   </header>
 
   <main>
 
-    <!-- 1. CAPA (HERO) -->
     <section id="capa" class="section hero">
       <div class="container hero-content">
-        <span class="eyebrow">Projeto SELDON · UEA / Motorola · Trilha B (Cibersegurança)</span>
+        <span class="eyebrow">SELDON · UEA / Motorola / Flex · Equipe Tron · Trilha B</span>
         <div class="hero-shield">
           <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
             <path d="M32 6L10 15v15c0 14.5 9.4 27.6 22 31 12.6-3.4 22-16.5 22-31V15L32 6z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
@@ -42,94 +41,228 @@
           </svg>
         </div>
         <h1>Escudo</h1>
-        <p class="hero-lead">
-          Auditoria local de postura de segurança para Android — simples, transparente e sem invadir a privacidade do usuário.
-        </p>
-        <div class="hero-badges">
-          <span class="badge">6 pontos verificados</span>
-          <span class="badge">100% offline</span>
-          <span class="badge">0 permissões</span>
+        <p class="hero-lead">Sensor local de postura de segurança para Android.</p>
+
+        <div class="stats-strip">
+          <div class="stat-pill"><strong>43,7%</strong><span>Androids sem suporte</span></div>
+          <div class="stat-pill"><strong>100%</strong><span>Cobertura no :core</span></div>
+          <div class="stat-pill"><strong>&lt; 1s</strong><span>Tempo de análise</span></div>
+          <div class="stat-pill"><strong>0</strong><span>Permissões</span></div>
         </div>
+
         <a href="#problema" class="btn-hero">Iniciar apresentação ↓</a>
       </div>
     </section>
 
-    <!-- 2. O PROBLEMA E REGRAS DE NEGÓCIO -->
     <section id="problema" class="section">
       <div class="container">
-        <span class="section-tag">01 · Contexto</span>
-        <h2>O Problema &amp; Regras de Negócio</h2>
-        <p class="section-lead">Por que o usuário comum precisa de um diagnóstico local e confiável?</p>
+        <span class="section-tag">01 · Diagnóstico &amp; Regras de Negócio</span>
+        <h2>6 Sinais &amp; 20 Regras (RN01–RN20)</h2>
+        <p class="sim-hint">Toque no círculo central para animar o cálculo ou selecione os cards abaixo.</p>
 
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-icon">🔍</div>
-            <h3>Configurações escondidas</h3>
-            <p>Opções críticas como Depuração USB e bloqueio de tela ficam enterradas em menus técnicos.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🔒</div>
-            <h3>Apps invasivos</h3>
-            <p>Ferramentas comuns pedem permissões excessivas ou enviam telemetria do aparelho para a nuvem.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🧭</div>
-            <h3>Alertas sem orientação</h3>
-            <p>Avisos técnicos assustam sem explicar, em linguagem simples, como corrigir o risco.</p>
-          </article>
+        <div class="radar-diagram">
+          <div class="radar-col">
+            <button type="button" class="radar-chip" data-rn="RN01" data-label="Sem bloqueio" data-weight="30">
+              <strong>RN01</strong> Bloqueio de tela <span class="w-high">-30</span>
+            </button>
+            <button type="button" class="radar-chip" data-rn="RN02" data-label="Depuração USB" data-weight="30">
+              <strong>RN02</strong> Depuração USB <span class="w-high">-30</span>
+            </button>
+            <button type="button" class="radar-chip" data-rn="RN03" data-label="Opções de Dev" data-weight="5">
+              <strong>RN03</strong> Opções de Dev <span class="w-low">-5</span>
+            </button>
+          </div>
+
+          <button type="button" class="radar-center" id="radar-trigger" aria-label="Simular cálculo da nota">
+            <div class="radar-pulse"></div>
+            <svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+              <path d="M32 6L10 15v15c0 14.5 9.4 27.6 22 31 12.6-3.4 22-16.5 22-31V15L32 6z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M23 33l6 6 12-14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="radar-score" id="radar-score">100</div>
+            <span id="radar-status">Seguro · ▶ Simular</span>
+          </button>
+
+          <div class="radar-col">
+            <button type="button" class="radar-chip" data-rn="RN05" data-label="Patch &gt;180d" data-weight="30">
+              <strong>RN04–06</strong> Patch (&gt;90d / &gt;180d) <span class="w-med">-30</span>
+            </button>
+            <button type="button" class="radar-chip" data-rn="RN07" data-label="Root" data-weight="60" data-critical="true">
+              <strong>RN07</strong> Detecção de Root <span class="w-crit">-60</span>
+            </button>
+            <button type="button" class="radar-chip" data-rn="RN08" data-label="Android &lt;14" data-weight="30">
+              <strong>RN08</strong> Android &lt; 14 (SDK 34) <span class="w-high">-30</span>
+            </button>
+          </div>
         </div>
 
-        <div class="highlight-box">
-          <strong>Regra de Ouro (RN19)</strong>
-          <p>O Escudo <strong>não declara permissões</strong> no Android e <strong>não altera configurações sozinho</strong> — apenas diagnostica localmente e orienta o usuário passo a passo. <em>[Espaço para complementar com regras do relatório]</em></p>
+        <div class="pull-connector" id="pull-connector" aria-hidden="true">
+          <svg viewBox="0 0 40 44" width="40" height="44">
+            <line x1="20" y1="0" x2="20" y2="36" class="pull-line"/>
+            <polygon points="14,32 26,32 20,42" fill="#1565c0"/>
+          </svg>
+        </div>
+
+        <div class="formula-stage" id="formula-stage">
+          <div class="formula-header">
+            <span class="formula-title">Cálculo ao vivo (RN10–RN15)</span>
+            <button type="button" class="btn-reset-calc" id="btn-reset-calc">Limpar</button>
+          </div>
+          <div class="formula-steps" id="formula-steps">
+            <span class="f-token f-base">Total = 100</span>
+          </div>
+          <div class="formula-result" id="formula-result">
+            <span>Resultado:</span>
+            <strong class="res-score state-safe">100</strong>
+            <span class="res-badge state-safe">Seguro (≥ 80)</span>
+          </div>
+        </div>
+
+        <div class="rn-pillars">
+          <div class="rn-card">
+            <span class="rn-code">RN09–RN16</span>
+            <h3>Nota 0–100 &amp; Veto</h3>
+            <p>≥ 80 Seguro · 50–79 Atenção · &lt; 50 Crítico. <strong>RN15:</strong> Root (CRITICAL) força Crítico.</p>
+          </div>
+          <div class="rn-card">
+            <span class="rn-code">RN17–RN18</span>
+            <h3>Acessível &amp; Explicável</h3>
+            <p>Linguagem simples para leigos e leitura validada no <strong>TalkBack</strong>.</p>
+          </div>
+          <div class="rn-card">
+            <span class="rn-code">RN19–RN20</span>
+            <h3>Privacidade &amp; Emulador</h3>
+            <p>Não altera o aparelho, <code>allowBackup="false"</code> e emulador como metadado sem alterar a nota.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. ARQUITETURA DE SOFTWARE -->
-    <section id="arquitetura" class="section section-alt">
+    <section id="mercado" class="section section-alt">
       <div class="container">
-        <span class="section-tag">02 · Arquitetura</span>
-        <h2>Separação de Camadas</h2>
-        <p class="section-lead">Motor de regras desacoplado do Android para garantir testabilidade e manutenção.</p>
+        <span class="section-tag">02 · Revisão de Mercado</span>
+        <h2>Escudo vs. Ferramentas Existentes</h2>
 
-        <div class="arch-flow">
-          <div class="arch-box">
-            <span class="arch-label">Módulo :core</span>
-            <h3>Motor de Regras (Kotlin puro)</h3>
-            <p>Recebe o <code>DeviceSnapshot</code>, executa as 6 regras independentes e gera o <code>SecurityReport</code> (nota 0–100 e nível).</p>
-          </div>
-          <div class="arch-arrow">→</div>
-          <div class="arch-box">
-            <span class="arch-label">Módulo :app</span>
-            <h3>Coleta &amp; UI (Jetpack Compose)</h3>
-            <p>Coleta dados públicos do sistema sem permissões e exibe o diagnóstico com suporte a TalkBack.</p>
-          </div>
-          <div class="arch-arrow">→</div>
-          <div class="arch-box">
-            <span class="arch-label">Automação CI</span>
-            <h3>GitHub Actions</h3>
-            <p>Compilação e testes unitários executados automaticamente a cada Pull Request na branch <code>develop</code>.</p>
-          </div>
+        <div class="table-wrapper">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capacidade</th>
+                <th class="col-escudo">Escudo</th>
+                <th>SnoopSnitch</th>
+                <th>Exodus</th>
+                <th>App Manager</th>
+                <th>MobSF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Configurações (bloqueio, USB, dev)</td>
+                <td class="col-escudo yes">✔ Faz</td>
+                <td class="no">✖</td>
+                <td class="no">✖</td>
+                <td class="no">✖</td>
+                <td class="no">✖</td>
+              </tr>
+              <tr>
+                <td>Patch de segurança</td>
+                <td class="col-escudo">Data declarada</td>
+                <td class="yes">✔ Firmware</td>
+                <td class="no">✖</td>
+                <td class="no">✖</td>
+                <td class="no">✖</td>
+              </tr>
+              <tr>
+                <td>Root e Android sem suporte</td>
+                <td class="col-escudo yes">✔ Heurístico</td>
+                <td class="no">✖</td>
+                <td class="no">✖</td>
+                <td class="no">✖</td>
+                <td class="no">✖</td>
+              </tr>
+              <tr>
+                <td>Nota e guia para leigos</td>
+                <td class="col-escudo yes">✔ 0–100 + Guia</td>
+                <td>Lista</td>
+                <td class="no">✖</td>
+                <td class="no">✖</td>
+                <td>Nota técnica</td>
+              </tr>
+              <tr>
+                <td>Local no aparelho, 0 permissões</td>
+                <td class="col-escudo yes">✔ 100% local</td>
+                <td>App + Servidor</td>
+                <td>Local</td>
+                <td>Local</td>
+                <td>Computador</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- 4. ENGENHARIA E CÓDIGO -->
-    <section id="codigo" class="section">
+    <section id="arquitetura" class="section">
       <div class="container">
-        <span class="section-tag">03 · Engenharia &amp; Código</span>
-        <h2>Decisões Técnicas na Prática</h2>
-        <p class="section-lead">Trechos-chave que sustentam a segurança e a confiabilidade do app.</p>
+        <span class="section-tag">03 · Arquitetura (ADR-001 &amp; ADR-002)</span>
+        <h2>MVVM + Portas e Adaptadores</h2>
+
+        <div class="svg-arch-wrapper">
+          <svg class="arch-svg" viewBox="0 0 960 220" role="img" aria-label="Diagrama de fluxo da arquitetura do Escudo">
+            <defs>
+              <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#1565c0"/>
+              </marker>
+            </defs>
+
+            <line x1="200" y1="110" x2="268" y2="110" class="flow-line" marker-end="url(#arrowHead)"/>
+            <line x1="450" y1="110" x2="518" y2="110" class="flow-line" marker-end="url(#arrowHead)"/>
+            <line x1="700" y1="110" x2="768" y2="110" class="flow-line" marker-end="url(#arrowHead)"/>
+
+            <g class="svg-node">
+              <rect x="20" y="55" width="180" height="110" rx="16" fill="#ffffff" stroke="#1565c0" stroke-width="2"/>
+              <text x="110" y="92" text-anchor="middle" class="node-tag">:app (Adaptador)</text>
+              <text x="110" y="118" text-anchor="middle" class="node-title">SnapshotCollector</text>
+              <text x="110" y="140" text-anchor="middle" class="node-sub">APIs públicas · 0 perm.</text>
+            </g>
+
+            <g class="svg-node">
+              <rect x="270" y="55" width="180" height="110" rx="16" fill="#ffffff" stroke="#1565c0" stroke-width="2"/>
+              <text x="360" y="92" text-anchor="middle" class="node-tag">Porta (:core)</text>
+              <text x="360" y="118" text-anchor="middle" class="node-title">SnapshotSource</text>
+              <text x="360" y="140" text-anchor="middle" class="node-sub">Testável sem emulador</text>
+            </g>
+
+            <g class="svg-node">
+              <rect x="520" y="55" width="180" height="110" rx="16" fill="#eff6ff" stroke="#0d47a1" stroke-width="2.5"/>
+              <text x="610" y="92" text-anchor="middle" class="node-tag">:core (Kotlin puro)</text>
+              <text x="610" y="118" text-anchor="middle" class="node-title">SecurityAnalyzer</text>
+              <text x="610" y="140" text-anchor="middle" class="node-sub">6 Regras · JaCoCo 100%</text>
+            </g>
+
+            <g class="svg-node">
+              <rect x="770" y="55" width="170" height="110" rx="16" fill="#ffffff" stroke="#1565c0" stroke-width="2"/>
+              <text x="855" y="92" text-anchor="middle" class="node-tag">:app (MVVM)</text>
+              <text x="855" y="118" text-anchor="middle" class="node-title">ViewModel → Compose</text>
+              <text x="855" y="140" text-anchor="middle" class="node-sub">StateFlow · E/S async</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="codigo" class="section section-alt">
+      <div class="container">
+        <span class="section-tag">04 · Engenharia &amp; Código</span>
+        <h2>Destaques Técnicos</h2>
 
         <div class="code-tabs" role="tablist">
-          <button class="tab-btn active" data-tab="core" role="tab" aria-selected="true">Motor de Regras (:core)</button>
-          <button class="tab-btn" data-tab="app" role="tab" aria-selected="false">Coleta Zero-Permissão (:app)</button>
-          <button class="tab-btn" data-tab="ci" role="tab" aria-selected="false">Testes &amp; CI (GitHub Actions)</button>
+          <button class="tab-btn active" data-tab="core" role="tab" aria-selected="true">Motor (:core)</button>
+          <button class="tab-btn" data-tab="app" role="tab" aria-selected="false">Zero-Permissão (:app)</button>
+          <button class="tab-btn" data-tab="ci" role="tab" aria-selected="false">CI &amp; JaCoCo 100%</button>
         </div>
 
         <div class="code-panel active" id="tab-core">
-          <p class="code-desc">O <code>SecurityAnalyzer</code> avalia cada critério de forma isolada, sem qualquer dependência do framework Android:</p>
           <pre><code>class SecurityAnalyzer(private val rules: List&lt;SecurityRule&gt;) {
     fun analyze(snapshot: DeviceSnapshot): SecurityReport {
         val findings = rules.mapNotNull { it.evaluate(snapshot) }
@@ -140,7 +273,6 @@
         </div>
 
         <div class="code-panel" id="tab-app">
-          <p class="code-desc">O coletor lê apenas APIs públicas do sistema, mantendo o <code>AndroidManifest.xml</code> com zero permissões:</p>
           <pre><code>val usbDebugEnabled = Settings.Global.getInt(
     context.contentResolver,
     Settings.Global.ADB_ENABLED, 0
@@ -149,40 +281,37 @@ val isSecureLock = keyguardManager.isDeviceSecure</code></pre>
         </div>
 
         <div class="code-panel" id="tab-ci">
-          <p class="code-desc">Pipeline configurado em <code>.github/workflows/ci.yml</code> bloqueia regressões antes do merge:</p>
           <pre><code>on: [push, pull_request]
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: ./gradlew test</code></pre>
+      - run: ./gradlew assembleDebug :core:test :app:testDebugUnitTest
+      - run: ./gradlew :core:jacocoTestReport :app:jacocoTestReport</code></pre>
         </div>
       </div>
     </section>
 
-    <!-- 5. PROTOTIPAGEM E UX (SEU HTML INTERATIVO) -->
-    <section id="prototipo" class="section section-alt">
+    <section id="prototipo" class="section">
       <div class="container">
-        <span class="section-tag">04 · Prototipagem &amp; UX</span>
-        <h2>Da Ideia ao Fluxo Interativo</h2>
-        <p class="section-lead">Antes de codar em Compose, validamos toda a experiência em um protótipo web navegável.</p>
+        <span class="section-tag">05 · Prototipagem &amp; UX</span>
+        <h2>Protótipo Interativo</h2>
 
         <div class="ux-layout">
           <div class="ux-notes">
             <div class="ux-item">
-              <h3>Ilusão de Esforço (Labor Illusion)</h3>
-              <p>O motor responde em milissegundos, mas exibir as 6 etapas sendo verificadas uma a uma aumenta a percepção de rigor e confiança no resultado.</p>
+              <h3>Ilusão de Esforço</h3>
+              <p>Varredura animada das 6 etapas para gerar confiança no diagnóstico.</p>
             </div>
             <div class="ux-item">
-              <h3>3 Estados Claros</h3>
-              <p>Anel circular de pontuação com código de cores imediato: <strong>Seguro</strong>, <strong>Atenção</strong> e <strong>Crítico</strong>.</p>
+              <h3>3 Estados Visuais</h3>
+              <p>Anel circular: <strong>Seguro</strong>, <strong>Atenção</strong> e <strong>Crítico</strong>.</p>
             </div>
             <div class="ux-item">
               <h3>Gaveta "Como resolver"</h3>
-              <p>Cada alerta abre o porquê do risco, o passo a passo e um atalho direto para as Configurações do Android (exceto root, que exige orientação específica).</p>
+              <p>Orientação em linguagem simples e atalho para as Configurações (RN17/RN19).</p>
             </div>
-            <button id="btn-reload-proto" class="btn-outline">↻ Reiniciar demonstração (1ª abertura)</button>
+            <button id="btn-reload-proto" class="btn-outline">↻ Reiniciar demonstração</button>
           </div>
 
           <div class="phone-frame">
@@ -193,78 +322,115 @@ jobs:
       </div>
     </section>
 
-    <!-- 6. O APP REAL (COMPOSE) -->
-    <section id="app-real" class="section">
+    <section id="app-real" class="section section-alt">
       <div class="container">
-        <span class="section-tag">05 · Produto Final</span>
-        <h2>Escudo em Jetpack Compose</h2>
-        <p class="section-lead">Transposição do protótipo para Android nativo com aviso de emulador e acessibilidade.</p>
+        <span class="section-tag">06 · Produto Final</span>
+        <h2>App em Jetpack Compose</h2>
 
         <div class="grid-3">
-          <div class="media-slot">
-            <span>Print 1 — Tela Inicial / Seguro</span>
-            <small>Salvar imagem em <code>img/print-1.png</code></small>
-          </div>
-          <div class="media-slot">
-            <span>Print 2 — Atenção / Como resolver</span>
-            <small>Salvar imagem em <code>img/print-2.png</code></small>
-          </div>
-          <div class="media-slot">
-            <span>Print 3 — Crítico / Aviso de emulador</span>
-            <small>Salvar imagem em <code>img/print-3.png</code></small>
-          </div>
+          <figure class="print-card">
+            <img src="img/print-1.png" alt="Tela inicial do Escudo" class="app-print" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="media-fallback">Coloque <code>img/print-1.png</code></div>
+            <figcaption>Tela Inicial / Seguro</figcaption>
+          </figure>
+          <figure class="print-card">
+            <img src="img/print-2.jpg" alt="Tela de atenção e como resolver" class="app-print" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="media-fallback">Coloque <code>img/print-2.png</code></div>
+            <figcaption>Atenção / Como resolver</figcaption>
+          </figure>
+          <figure class="print-card">
+            <img src="img/print-3.jpg" alt="Aviso de emulador" class="app-print" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="media-fallback">Coloque <code>img/print-3.png</code></div>
+            <figcaption>Crítico / Aviso de emulador</figcaption>
+          </figure>
         </div>
 
-        <div class="video-slot">
-          <strong>Vídeo de demonstração no aparelho real</strong>
-          <small>Espaço reservado para o arquivo <code>video/demo.mp4</code></small>
+        <div class="video-wrapper">
+          <video class="app-video" controls playsinline muted>
+            <source src="video/demo.mp4" type="video/mp4">
+          </video>
         </div>
       </div>
     </section>
 
-    <!-- 7. TIME E CONTRIBUIÇÕES -->
-    <section id="time" class="section section-alt">
+    <section id="time" class="section">
       <div class="container">
-        <span class="section-tag">06 · Equipe</span>
+        <span class="section-tag">07 · Equipe Tron</span>
         <h2>Time &amp; Contribuições</h2>
-        <p class="section-lead">Divisão de responsabilidades ao longo da Trilha B.</p>
+
+        <div class="repo-tree">
+          <div class="repo-header">
+            <span class="repo-dot"></span>
+            <span class="repo-name">itsdrews / Seldon-Trilha-B-01</span>
+            <span class="repo-branch">branch: develop</span>
+          </div>
+          <ul class="tree-list">
+            <li>
+              <span class="tree-path">📁 core/src/main/ &amp; docs/decisoes/</span>
+              <span class="tree-owner owner-back">Víctor Andrews</span>
+            </li>
+            <li>
+              <span class="tree-path">📁 app/src/main/ (Jetpack Compose &amp; UI)</span>
+              <span class="tree-owner owner-front">Graziela Ralph</span>
+            </li>
+            <li>
+              <span class="tree-path">📁 docs/prototipo-ui/ &amp; .github/workflows/ci.yml</span>
+              <span class="tree-owner owner-full">Israel Rohl</span>
+            </li>
+            <li>
+              <span class="tree-path">📁 core/src/test/ &amp; app/src/test/</span>
+              <span class="tree-owner owner-qa">Yris de Sá · Letícia Andrade</span>
+            </li>
+          </ul>
+        </div>
 
         <div class="grid-team">
           <article class="team-card">
+            <h3>Graziela da Costa Ralph</h3>
+            <span class="role">Front-end</span>
+            <div class="tags">
+              <span>Jetpack Compose</span>
+              <span>Aviso de Emulador</span>
+              <span>TalkBack</span>
+            </div>
+          </article>
+
+          <article class="team-card">
             <h3>Israel Batalha Rohl</h3>
-            <span class="role">Full Stack · UX &amp; Qualidade</span>
+            <span class="role">Fullstack</span>
             <div class="tags">
               <span>Protótipo UI/UX</span>
-              <span>Testes Unitários</span>
-              <span>CI/CD</span>
+              <span>Testes &amp; CI</span>
               <span>Apresentação</span>
             </div>
           </article>
 
           <article class="team-card">
-            <h3>[Victo Andrews Viana Rodrigues]</h3>
-            <span class="role">[Papel no projeto]</span>
+            <h3>Víctor Andrews Viana Rodrigues</h3>
+            <span class="role">Back-end · Liderança Técnica · Testes</span>
             <div class="tags">
-              <span>[Contribuição 1]</span>
-              <span>[Contribuição 2]</span>
+              <span>Arquitetura (:core)</span>
+              <span>ADRs &amp; Regras</span>
+              <span>Testes Unitários</span>
             </div>
           </article>
 
           <article class="team-card">
-            <h3>[Leticia Andrade de Araujo]</h3>
-            <span class="role">[Papel no projeto]</span>
+            <h3>Yris de Sá Nascimento</h3>
+            <span class="role">Testes</span>
             <div class="tags">
-              <span>[Contribuição 1]</span>
-              <span>[Contribuição 2]</span>
+              <span>Testes por RN</span>
+              <span>Casos de Limite</span>
+              <span>Qualidade</span>
             </div>
           </article>
 
           <article class="team-card">
-            <h3>[Graziela da Costa Ralph]</h3>
-            <span class="role">[Papel no projeto]</span>
+            <h3>Letícia Andrade de Araújo</h3>
+            <span class="role">Testes</span>
             <div class="tags">
-              <span>[Contribuição 1]</span>
-              <span>[Contribuição 2]</span>
+              <span>Testes</span>
+              <span>Apoio à Qualidade</span>
             </div>
           </article>
         </div>
@@ -275,7 +441,7 @@ jobs:
 
   <footer class="footer">
     <div class="container">
-      <p>Escudo · Projeto SELDON (UEA / Motorola) · Trilha B — Cibersegurança</p>
+      <p>Escudo · Equipe Tron · SELDON (UEA / Motorola / Flex) · Trilha B — Cibersegurança</p>
     </div>
   </footer>
 

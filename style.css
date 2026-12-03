@@ -621,3 +621,591 @@ pre code {
     transform: translateY(0);
   }
 }
+
+/* === DIAGRAMA 6 PONTOS (RADAR) === */
+.radar-diagram {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.radar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.radar-chip {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 6px 16px rgba(13, 71, 161, 0.05);
+}
+
+.radar-chip strong {
+  color: #1565c0;
+  background: #e3f2fd;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.radar-center {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #1565c0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 14px 32px rgba(21, 101, 192, 0.16);
+}
+
+.radar-center span {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0d47a1;
+}
+
+.radar-pulse {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 2px solid rgba(21, 101, 192, 0.35);
+  animation: radarWave 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes radarWave {
+  0% { transform: scale(0.92); opacity: 0.9; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+/* === DIAGRAMA SVG DE ARQUITETURA === */
+.svg-arch-wrapper {
+  margin-top: 28px;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 20px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.arch-svg {
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+  display: block;
+}
+
+.flow-line {
+  stroke: #1565c0;
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+  animation: dashMove 1.2s linear infinite;
+}
+
+@keyframes dashMove {
+  to { stroke-dashoffset: -28; }
+}
+
+.node-tag {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #1565c0;
+}
+
+.node-title {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #0f172a;
+}
+
+.node-sub {
+  font-size: 13px;
+  fill: #475569;
+}
+
+/* === PRINTS E VÍDEO DO APP REAL === */
+.print-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.app-print {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.media-fallback {
+  display: none;
+  min-height: 220px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.print-card figcaption {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.video-wrapper {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.app-video {
+  width: 100%;
+  max-width: 720px;
+  border-radius: 18px;
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
+  background: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .radar-diagram {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .radar-col {
+    width: 100%;
+  }
+}
+
+/* === NÚMEROS DE IMPACTO NA CAPA === */
+.stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.stat-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 14px;
+  padding: 10px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 130px;
+}
+
+.stat-pill strong {
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.stat-pill span {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* === PESOS NOS CHIPS DO RADAR === */
+.radar-chip span {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.w-crit { background: #fee2e2; color: #b91c1c; }
+.w-high { background: #ffedd5; color: #c2410c; }
+.w-med  { background: #fef9c3; color: #a16207; }
+.w-low  { background: #e0f2fe; color: #0369a1; }
+
+/* === PILARES DE REGRAS DE NEGÓCIO === */
+.rn-pillars {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.rn-card {
+  background: #f8fafd;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.rn-code {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #1565c0;
+  background: #e3f2fd;
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.rn-card h3 {
+  font-size: 16px;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.rn-card p {
+  font-size: 14px;
+  color: #475569;
+}
+
+/* === TABELA COMPARATIVA DE MERCADO === */
+.table-wrapper {
+  margin-top: 28px;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  font-size: 14px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 14px 16px;
+  text-align: center;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.compare-table th:first-child,
+.compare-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.compare-table thead th {
+  background: #f8fafc;
+  font-size: 13px;
+  font-weight: 800;
+  color: #334155;
+}
+
+.compare-table .col-escudo {
+  background: #eff6ff;
+  color: #0d47a1;
+  font-weight: 700;
+}
+
+.compare-table thead .col-escudo {
+  background: #1565c0;
+  color: #ffffff;
+}
+
+.compare-table .yes {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.compare-table .no {
+  color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+  .rn-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === SIMULADOR INTERATIVO DE CÁLCULO (RN10-RN15) === */
+.sim-hint {
+  font-size: 14px;
+  color: #475569;
+  margin-top: 6px;
+}
+
+.radar-chip {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.radar-chip:hover {
+  transform: translateY(-2px);
+  border-color: #1565c0;
+}
+
+.radar-chip.active {
+  background: #eff6ff;
+  border-color: #1565c0;
+  box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.18);
+  transform: scale(1.02);
+}
+
+.radar-center {
+  cursor: pointer;
+  color: #1565c0;
+  font-family: inherit;
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.radar-center:active {
+  transform: scale(0.96);
+}
+
+.radar-center.state-warn {
+  border-color: #d97706;
+  color: #d97706;
+}
+
+.radar-center.state-crit {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.radar-score {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.pull-connector {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 -4px;
+}
+
+.pull-line {
+  stroke: #1565c0;
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+  animation: pullFlow 0.9s linear infinite;
+}
+
+@keyframes pullFlow {
+  to { stroke-dashoffset: -22; }
+}
+
+.formula-stage {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+}
+
+.formula-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.formula-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #93c5fd;
+}
+
+.btn-reset-calc {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formula-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-bottom: 16px;
+}
+
+.f-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  animation: tokenPull 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.f-base {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.f-penalty {
+  background: rgba(248, 113, 113, 0.18);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.f-clamp {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+@keyframes tokenPull {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.formula-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 15px;
+}
+
+.res-score {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.res-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.res-score.state-safe { color: #4ade80; }
+.res-badge.state-safe { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+
+.res-score.state-warn { color: #fbbf24; }
+.res-badge.state-warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+
+.res-score.state-crit { color: #f87171; }
+.res-badge.state-crit { background: rgba(239, 68, 68, 0.22); color: #fecaca; }
+
+/* === ÁRVORE VISUAL DO REPOSITÓRIO GITHUB === */
+.repo-tree {
+  margin: 24px 0 32px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 16px;
+  border: 1px solid #1e293b;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+}
+
+.repo-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #1e293b;
+  font-size: 13px;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+
+.repo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #38bdf8;
+}
+
+.repo-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #f8fafc;
+}
+
+.repo-branch {
+  margin-left: auto;
+  font-size: 11px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.tree-list {
+  list-style: none;
+  padding: 8px 18px 14px;
+}
+
+.tree-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.tree-list li:last-child {
+  border-bottom: none;
+}
+
+.tree-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.tree-owner {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.owner-back  { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; }
+.owner-front { background: rgba(236, 72, 153, 0.22); color: #fbcfe8; }
+.owner-full  { background: rgba(56, 189, 248, 0.22); color: #bae6fd; }
+.owner-qa    { background: rgba(34, 197, 94, 0.22);  color: #bbf7d0; }

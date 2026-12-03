@@ -99,3 +99,203 @@ tiltElements.forEach((el) => {
     el.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)";
   });
 });
+
+// === SIMULADOR ANIMADO DE CÁLCULO (RN10-RN15) ===
+const problemaSection = document.getElementById("problema");
+const ruleChips = Array.from(document.querySelectorAll(".radar-chip[data-rn]"));
+const radarTrigger = document.getElementById("radar-trigger");
+const radarScoreEl = document.getElementById("radar-score");
+const radarStatusEl = document.getElementById("radar-status");
+const formulaStepsEl = document.getElementById("formula-steps");
+const formulaResultEl = document.getElementById("formula-result");
+const btnResetCalc = document.getElementById("btn-reset-calc");
+
+let activeRns = [];
+let demoTimers = [];
+let isLoopRunning = false;
+let manualOverride = false;
+
+function clearDemoTimers() {
+  demoTimers.forEach((t) => clearTimeout(t));
+  demoTimers = [];
+}
+
+function schedule(fn, ms) {
+  const id = setTimeout(fn, ms);
+  demoTimers.push(id);
+  return id;
+}
+
+function renderCalculation() {
+  const activeChips = activeRns
+    .map((rn) => ruleChips.find((c) => c.dataset.rn === rn))
+    .filter(Boolean);
+
+  ruleChips.forEach((chip) => {
+    chip.classList.toggle("active", activeRns.includes(chip.dataset.rn));
+  });
+
+  const totalPenalty = activeChips.reduce((sum, c) => sum + Number(c.dataset.weight), 0);
+  const rawScore = 100 - totalPenalty;
+  const finalScore = Math.max(0, rawScore);
+  const hasCritical = activeChips.some((c) => c.dataset.critical === "true");
+
+  let level = "Seguro";
+  let stateClass = "state-safe";
+  let ruleHint = "≥ 80";
+
+  if (hasCritical || finalScore < 50) {
+    level = "Crítico";
+    stateClass = "state-crit";
+    ruleHint = hasCritical && finalScore >= 50 ? "Veto Root · RN15" : "< 50";
+  } else if (finalScore < 80) {
+    level = "Atenção";
+    stateClass = "state-warn";
+    ruleHint = "50–79";
+  }
+
+  radarScoreEl.textContent = finalScore;
+  radarStatusEl.textContent = isLoopRunning ? `${level} · Auto` : `${level} · Pausado`;
+  radarTrigger.classList.remove("state-safe", "state-warn", "state-crit");
+  radarTrigger.classList.add(stateClass);
+
+  formulaStepsEl.innerHTML = `<span class="f-token f-base">Total = 100</span>`;
+  activeChips.forEach((chip) => {
+    const token = document.createElement("span");
+    token.className = "f-token f-penalty";
+    token.textContent = `- ${chip.dataset.weight} (${chip.dataset.label})`;
+    formulaStepsEl.appendChild(token);
+  });
+
+  if (rawScore < 0) {
+    const clampToken = document.createElement("span");
+    clampToken.className = "f-token f-clamp";
+    clampToken.textContent = `= ${rawScore} → 0 (RN11)`;
+    formulaStepsEl.appendChild(clampToken);
+  }
+
+  formulaResultEl.innerHTML = `
+    <span>Resultado:</span>
+    <strong class="res-score ${stateClass}">${finalScore}</strong>
+    <span class="res-badge ${stateClass}">${level} (${ruleHint})</span>
+  `;
+}
+
+function runCycle() {
+  if (!isLoopRunning) return;
+  clearDemoTimers();
+
+  const seq1 = ["RN02", "RN03"];
+  const seq2 = ["RN01", "RN02", "RN03", "RN05", "RN07"];
+  let t = 0;
+
+  // Cenário 1: Atenção (65)
+  activeRns = [];
+  renderCalculation();
+
+  seq1.forEach((rn) => {
+    t += 750;
+    schedule(() => {
+      activeRns.push(rn);
+      renderCalculation();
+    }, t);
+  });
+
+  // Pausa para explicar o cenário 1
+  t += 3500;
+  schedule(() => {
+    activeRns = [];
+    renderCalculation();
+  }, t);
+
+  // Cenário 2: Negativo travado em 0 (RN11)
+  t += 600;
+  seq2.forEach((rn) => {
+    t += 650;
+    schedule(() => {
+      activeRns.push(rn);
+      renderCalculation();
+    }, t);
+  });
+
+  // Pausa para explicar o cenário 2
+  t += 4000;
+  schedule(() => {
+    activeRns = [];
+    renderCalculation();
+  }, t);
+
+  // Pausa em Seguro (100) e reinicia o loop
+  t += 2200;
+  schedule(() => {
+    runCycle();
+  }, t);
+}
+
+function startAutoLoop(initialDelay = 1200) {
+  if (isLoopRunning || manualOverride) return;
+  isLoopRunning = true;
+  renderCalculation();
+  schedule(() => {
+    runCycle();
+  }, initialDelay);
+}
+
+function stopAutoLoop() {
+  isLoopRunning = false;
+  clearDemoTimers();
+  renderCalculation();
+}
+
+// Liga quando a seção entra na tela e desliga ao sair
+const calcObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        startAutoLoop(1200);
+      } else {
+        stopAutoLoop();
+        manualOverride = false;
+      }
+    });
+  },
+  { threshold: 0.3 }
+);
+
+if (problemaSection) {
+  calcObserver.observe(problemaSection);
+}
+
+// Clique manual nos cards pausa o loop
+ruleChips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    manualOverride = true;
+    stopAutoLoop();
+    const rn = chip.dataset.rn;
+    if (activeRns.includes(rn)) {
+      activeRns = activeRns.filter((item) => item !== rn);
+    } else {
+      activeRns.push(rn);
+    }
+    renderCalculation();
+  });
+});
+
+// Clique no círculo alterna entre pausar e retomar o loop
+radarTrigger.addEventListener("click", () => {
+  if (isLoopRunning) {
+    manualOverride = true;
+    stopAutoLoop();
+  } else {
+    manualOverride = false;
+    startAutoLoop(300);
+  }
+});
+
+// Botão Limpar zera e retoma o modo automático
+btnResetCalc.addEventListener("click", () => {
+  manualOverride = false;
+  stopAutoLoop();
+  activeRns = [];
+  startAutoLoop(1000);
+});
