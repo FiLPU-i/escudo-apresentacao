@@ -24,6 +24,7 @@
         <a href="#codigo">Código</a>
         <a href="#prototipo">Protótipo</a>
         <a href="#app-real">App Real</a>
+        <a href="#desafios">Desafios</a>
         <a href="#time">Equipe</a>
       </nav>
     </div>
@@ -353,9 +354,63 @@ jobs:
       </div>
     </section>
 
-    <section id="time" class="section">
+    <section id="desafios" class="section">
       <div class="container">
-        <span class="section-tag">07 · Equipe Tron</span>
+        <span class="section-tag">07 · Campo &amp; Engenharia</span>
+        <h2>Caso de Uso Real &amp; Desafios</h2>
+
+        <div class="case-box">
+          <div class="case-header">
+            <span class="case-badge">Caso Real em Teste de Campo</span>
+            <h3>Brecha oculta detectada (RN02 + RN09)</h3>
+          </div>
+          <div class="case-steps">
+            <div class="case-step">
+              <strong>1. O alerta</strong>
+              <p>O Escudo acusou <em>Depuração USB ativa</em> mesmo com as Opções do Desenvolvedor ocultas no celular.</p>
+            </div>
+            <div class="case-step">
+              <strong>2. A suspeita</strong>
+              <p>O atalho das Configurações avisou que o menu estava desativado — parecia bug do app.</p>
+            </div>
+            <div class="case-step">
+              <strong>3. A prova</strong>
+              <p>Ao reativar o menu, a Depuração USB estava de fato ligada em segundo plano no sistema.</p>
+            </div>
+            <div class="case-step">
+              <strong>4. Validação</strong>
+              <p>Comprovou o valor de avaliar cada regra de forma independente (RN09), evitando falsos negativos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3 challenges-grid">
+          <article class="challenge-card">
+            <span class="ch-tag">Arquitetura · ADR-002</span>
+            <h3>Estado na rotação</h3>
+            <p><strong>Desafio:</strong> A análise rodava na thread principal e reiniciava ao girar a tela.</p>
+            <p><strong>Solução:</strong> <code>SecurityViewModel</code> + <code>StateFlow</code> + porta <code>DeviceSnapshotSource</code>.</p>
+          </article>
+
+          <article class="challenge-card">
+            <span class="ch-tag">Calibração · RN08</span>
+            <h3>Falso "Seguro"</h3>
+            <p><strong>Desafio:</strong> Android sem suporte recebia nota 85 (Seguro) com peso 15.</p>
+            <p><strong>Solução:</strong> Peso elevado para <code>HIGH (30)</code> e limiar atualizado para SDK 34 (Android 14).</p>
+          </article>
+
+          <article class="challenge-card">
+            <span class="ch-tag">Transparência</span>
+            <h3>Limitações assumidas</h3>
+            <p><strong>Escopo:</strong> Root heurístico (Magisk pode ocultar <code>su</code>), patch pela data declarada e apps instalados ficaram para o futuro para manter <strong>0 permissões</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="time" class="section section-alt">
+      <div class="container">
+        <span class="section-tag">08 · Equipe Tron</span>
         <h2>Time &amp; Contribuições</h2>
 
         <div class="repo-tree">
