@@ -521,3 +521,103 @@ pre code {
     display: none;
   }
 }
+/* === MOTION DESIGN, GRAPHICS & 3D === */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #1565c0);
+  z-index: 100;
+  transition: width 0.1s linear;
+}
+
+/* Motion Graphics: desenho do SVG do Escudo na capa */
+.hero-shield {
+  perspective: 800px;
+  animation: float3D 4.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.hero-shield svg path {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: drawShield 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawShield {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes float3D {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateX(8deg) rotateY(-10deg);
+  }
+}
+
+/* Motion Graphics: fluxo animado nas setas da arquitetura */
+.arch-arrow {
+  animation: flowPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes flowPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(6px);
+  }
+}
+
+/* Motion Design: Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Motion 3D: perspectiva para cards e celular */
+.card,
+.arch-box,
+.team-card,
+.phone-frame {
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  will-change: transform;
+}
+
+.card:hover,
+.arch-box:hover,
+.team-card:hover {
+  box-shadow: 0 18px 36px rgba(13, 71, 161, 0.12);
+}
+
+/* Transição suave nas abas de código */
+.code-panel.active {
+  animation: fadeSlide 0.35s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
