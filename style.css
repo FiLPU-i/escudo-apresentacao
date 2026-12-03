@@ -1390,3 +1390,55 @@ body {
 .compare-table td {
   border-bottom: 1px solid #cbd5e1;
 }
+
+/* === CORREÇÃO DO DIAGRAMA (SEÇÃO 03) === */
+.svg-arch-wrapper {
+  padding: 20px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.svg-arch-wrapper svg {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+/* === TABELA COMPARATIVA EM 3D (SEÇÃO 02) === */
+.table-wrapper {
+  border-radius: 18px;
+  border: 1.5px solid #cbd5e1;
+  border-bottom: 6px solid #1565c0;
+  box-shadow:
+    0 18px 36px rgba(15, 23, 42, 0.14),
+    0 6px 12px rgba(21, 101, 192, 0.10);
+  transform: perspective(1000px) rotateX(1.5deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow-x: auto;
+  background: #ffffff;
+}
+
+.table-wrapper:hover {
+  transform: perspective(1000px) rotateX(0deg) translateY(-4px);
+  box-shadow:
+    0 24px 44px rgba(15, 23, 42, 0.18),
+    0 8px 16px rgba(21, 101, 192, 0.14);
+}
+
+.compare-table thead th {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+  border-bottom: 3px solid #1565c0;
+}
+
+.compare-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.compare-table tbody tr:hover {
+  background-color: #f1f5f9;
+}
