@@ -1450,3 +1450,57 @@ body {
   will-change: transform;
   transition: transform 0.15s ease-out, box-shadow 0.25s ease;
 }
+
+/* === VISUAL NATURAL E LEGÍVEL PARA A TABELA (SEÇÃO 02) === */
+.table-wrapper {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  overflow: hidden;
+}
+
+.compare-table {
+  background: #ffffff;
+}
+
+/* Cabeçalho claro e natural, sem texto apagado */
+.compare-table thead th,
+.compare-table thead th:first-child {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  font-weight: 700;
+  border-bottom: 2px solid #cbd5e1 !important;
+}
+
+/* Destaque limpo só na coluna do Escudo */
+.compare-table thead th:nth-child(2) {
+  background: #1565c0 !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #0d47a1 !important;
+}
+
+.compare-table tbody td {
+  background: #ffffff;
+  color: #334155;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.compare-table tbody td:first-child {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.compare-table tbody td:nth-child(2) {
+  background: #f0f7ff;
+  font-weight: 600;
+}
+
+.compare-table tbody tr:hover td {
+  background: #f8fafc;
+}
+
+.compare-table tbody tr:hover td:nth-child(2) {
+  background: #e0f2fe;
+}
