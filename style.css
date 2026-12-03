@@ -1325,3 +1325,68 @@ pre code {
   box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
   background: #000000;
 }
+
+/* === CONTRASTE DE FUNDO + EFEITO 3D NOS CARDS E TABELAS === */
+body {
+  background-color: #eef2f7;
+}
+
+.section {
+  background-color: #eef2f7;
+}
+
+.section-alt {
+  background-color: #e2e8f0;
+  border-top: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+/* Contorno nítido + sombra 3D em todos os cards e blocos */
+.rn-card,
+.challenge-card,
+.team-card,
+.case-step,
+.print-card,
+.ux-item,
+.radar-chip,
+.table-wrapper,
+.case-box,
+.svg-arch-wrapper {
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-bottom: 4px solid #94a3b8;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Destaque azul nos blocos principais */
+.case-box {
+  background-color: #f8fbff;
+  border-color: #93c5fd;
+  border-bottom: 4px solid #1565c0;
+}
+
+.radar-center {
+  background-color: #ffffff;
+  border: 2.5px solid #1565c0;
+  box-shadow: 0 12px 28px rgba(21, 101, 192, 0.18);
+}
+
+/* Efeito 3D ao passar o mouse / tocar */
+.rn-card:hover,
+.challenge-card:hover,
+.team-card:hover,
+.case-step:hover,
+.print-card:hover,
+.ux-item:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  border-bottom-color: #1565c0;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.13);
+}
+
+/* Linhas da tabela mais visíveis */
+.compare-table th,
+.compare-table td {
+  border-bottom: 1px solid #cbd5e1;
+}
