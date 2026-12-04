@@ -209,7 +209,7 @@
         <h2>MVVM + Portas e Adaptadores</h2>
 
         <div class="svg-arch-wrapper">
-          <svg class="arch-svg" viewBox="0 0 960 220" role="img" aria-label="Diagrama de fluxo da arquitetura do Escudo">
+          <svg class="arch-svg" viewBox="0 0 980 220" role="img" aria-label="Diagrama de fluxo da arquitetura do Escudo">
             <defs>
               <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
                 <path d="M0,0 L0,6 L9,3 z" fill="#1565c0"/>
@@ -242,10 +242,10 @@
             </g>
 
             <g class="svg-node">
-              <rect x="770" y="55" width="170" height="110" rx="16" fill="#ffffff" stroke="#1565c0" stroke-width="2"/>
-              <text x="855" y="92" text-anchor="middle" class="node-tag">:app (MVVM)</text>
-              <text x="855" y="118" text-anchor="middle" class="node-title">ViewModel → Compose</text>
-              <text x="855" y="140" text-anchor="middle" class="node-sub">StateFlow · E/S async</text>
+              <rect x="768" y="55" width="194" height="110" rx="16" fill="#ffffff" stroke="#1565c0" stroke-width="2"/>
+              <text x="865" y="92" text-anchor="middle" class="node-tag">:app (MVVM)</text>
+              <text x="865" y="118" text-anchor="middle" class="node-title">ViewModel → Compose</text>
+              <text x="865" y="140" text-anchor="middle" class="node-sub">StateFlow · E/S async</text>
             </g>
           </svg>
         </div>
@@ -409,91 +409,168 @@ jobs:
             <span class="ch-tag">Transparência</span>
             <h3>Limitações assumidas</h3>
             <p><strong>Escopo:</strong> Root heurístico (Magisk pode ocultar <code>su</code>), patch pela data declarada e apps instalados ficaram para o futuro para manter <strong>0 permissões</strong>.</p>
-          </article>
-        </div>
+          </article></div>
       </div>
     </section>
 
-    <section id="time" class="section section-alt">
+        <section id="time" class="section section-alt">
       <div class="container">
         <span class="section-tag">08 · Equipe Tron</span>
-        <h2>Time &amp; Contribuições</h2>
+        <h2>Quem Construiu o Escudo</h2>
 
-        <div class="repo-tree">
-          <div class="repo-header">
-            <span class="repo-dot"></span>
-            <span class="repo-name">itsdrews / Seldon-Trilha-B-01</span>
-            <span class="repo-branch">branch: develop</span>
-          </div>
-          <ul class="tree-list">
-            <li>
-              <span class="tree-path">📁 core/src/main/ &amp; docs/decisoes/</span>
-              <span class="tree-owner owner-back">Víctor Andrews</span>
-            </li>
-            <li>
-              <span class="tree-path">📁 app/src/main/ (Jetpack Compose &amp; UI)</span>
-              <span class="tree-owner owner-front">Graziela Ralph</span>
-            </li>
-            <li>
-              <span class="tree-path">📁 docs/prototipo-ui/ &amp; .github/workflows/ci.yml</span>
-              <span class="tree-owner owner-full">Israel Rohl</span>
-            </li>
-            <li>
-              <span class="tree-path">📁 core/src/test/ &amp; app/src/test/</span>
-              <span class="tree-owner owner-qa">Yris de Sá · Letícia Andrade</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="grid-team">
-          <article class="team-card">
+        <div class="team-star-grid">
+          <article class="team-card star-top-left">
             <h3>Graziela da Costa Ralph</h3>
-            <span class="role">Front-end</span>
-            <div class="tags">
+            <p class="team-role">Front-end</p>
+            <div class="team-tags">
               <span>Jetpack Compose</span>
               <span>Aviso de Emulador</span>
               <span>TalkBack</span>
             </div>
           </article>
 
-          <article class="team-card">
+          <article class="team-card star-top-right">
             <h3>Israel Batalha Rohl</h3>
-            <span class="role">Fullstack</span>
-            <div class="tags">
+            <p class="team-role">Fullstack</p>
+            <div class="team-tags">
               <span>Protótipo UI/UX</span>
               <span>Testes &amp; CI</span>
               <span>Apresentação</span>
             </div>
           </article>
 
-          <article class="team-card">
+          <article class="team-card star-mid-left">
             <h3>Víctor Andrews Viana Rodrigues</h3>
-            <span class="role">Back-end · Liderança Técnica · Testes</span>
-            <div class="tags">
+            <p class="team-role">Back-end · Liderança Técnica · Testes</p>
+            <div class="team-tags">
               <span>Arquitetura (:core)</span>
               <span>ADRs &amp; Regras</span>
               <span>Testes Unitários</span>
             </div>
           </article>
 
-          <article class="team-card">
+          <div class="review-hub star-center" id="reviewHub">
+            <div class="review-hub-head">
+              <h3>Quem revisou quem</h3>
+              <p>PRs por autor (linhas) e revisor (colunas)</p>
+            </div>
+
+            <div class="review-matrix">
+              <div class="rm-corner">Revisor →</div>
+              <div class="rm-col">Andrews</div>
+              <div class="rm-col">Israel</div>
+              <div class="rm-col">Graziela</div>
+              <div class="rm-col">Yris</div>
+
+              <div class="rm-row">Andrews</div>
+              <div class="rm-cell rm-zero"></div>
+              <div class="rm-cell rm-lv4" data-info="Israel aprovou 13 PRs de Andrews">13</div>
+              <div class="rm-cell rm-lv3" data-info="Graziela aprovou 6 PRs de Andrews">6</div>
+              <div class="rm-cell rm-zero"></div>
+
+              <div class="rm-row">Israel</div>
+              <div class="rm-cell rm-lv3" data-info="Andrews aprovou 5 PRs de Israel">5</div>
+              <div class="rm-cell rm-zero"></div>
+              <div class="rm-cell rm-lv1" data-info="Graziela aprovou 1 PR de Israel">1</div>
+              <div class="rm-cell rm-zero"></div>
+
+              <div class="rm-row">Graziela</div>
+              <div class="rm-cell rm-lv2" data-info="Andrews aprovou 3 PRs de Graziela">3</div>
+              <div class="rm-cell rm-lv2" data-info="Israel aprovou 2 PRs de Graziela">2</div>
+              <div class="rm-cell rm-zero"></div>
+              <div class="rm-cell rm-lv1" data-info="Yris aprovou 1 PR de Graziela">1</div>
+
+              <div class="rm-row">Yris</div>
+              <div class="rm-cell rm-lv1" data-info="Andrews aprovou 1 PR de Yris">1</div>
+              <div class="rm-cell rm-zero"></div>
+              <div class="rm-cell rm-lv1" data-info="Graziela aprovou 1 PR de Yris">1</div>
+              <div class="rm-cell rm-zero"></div>
+            </div>
+
+            <p class="review-hub-status" id="reviewStatus">Passe ou toque nos números para detalhar</p>
+            <span class="review-hub-source">GitHub · itsdrews/Seldon-Trilha-B-01 · 03/12/2026</span>
+          </div>
+
+          <article class="team-card star-mid-right">
             <h3>Yris de Sá Nascimento</h3>
-            <span class="role">Testes</span>
-            <div class="tags">
+            <p class="team-role">Testes</p>
+            <div class="team-tags">
               <span>Testes por RN</span>
               <span>Casos de Limite</span>
               <span>Qualidade</span>
             </div>
           </article>
 
-          <article class="team-card">
+          <article class="team-card star-bottom">
             <h3>Letícia Andrade de Araújo</h3>
-            <span class="role">Testes</span>
-            <div class="tags">
+            <p class="team-role">Testes</p>
+            <div class="team-tags">
               <span>Testes</span>
               <span>Apoio à Qualidade</span>
             </div>
           </article>
+
+          <div class="contrib-card" id="contribCard">
+            <div class="contrib-head">
+              <div>
+                <h3>Contribuição por pessoa</h3>
+                <p>PRs abertos, aprovações feitas e issues atribuídas</p>
+              </div>
+              <div class="contrib-legend">
+                <span><i class="leg-dot leg-pr"></i>PRs</span>
+                <span><i class="leg-dot leg-rev"></i>Aprovações feitas</span>
+                <span><i class="leg-dot leg-iss"></i>Issues</span>
+              </div>
+            </div>
+
+            <div class="contrib-chart">
+              <div class="contrib-group">
+                <div class="contrib-bars">
+                  <div class="c-col"><span class="c-val">17</span><div class="c-bar c-pr" style="height: 94%;"></div></div>
+                  <div class="c-col"><span class="c-val">9</span><div class="c-bar c-rev" style="height: 50%;"></div></div>
+                  <div class="c-col"><span class="c-val">12</span><div class="c-bar c-iss" style="height: 67%;"></div></div>
+                </div>
+                <span class="contrib-name">Andrews</span>
+              </div>
+
+              <div class="contrib-group">
+                <div class="contrib-bars">
+                  <div class="c-col"><span class="c-val">7</span><div class="c-bar c-pr" style="height: 39%;"></div></div>
+                  <div class="c-col"><span class="c-val">15</span><div class="c-bar c-rev" style="height: 83%;"></div></div>
+                  <div class="c-col"><span class="c-val">8</span><div class="c-bar c-iss" style="height: 44%;"></div></div>
+                </div>
+                <span class="contrib-name">Israel</span>
+              </div>
+
+              <div class="contrib-group">
+                <div class="contrib-bars">
+                  <div class="c-col"><span class="c-val">5</span><div class="c-bar c-pr" style="height: 28%;"></div></div>
+                  <div class="c-col"><span class="c-val">8</span><div class="c-bar c-rev" style="height: 44%;"></div></div>
+                  <div class="c-col"><span class="c-val">5</span><div class="c-bar c-iss" style="height: 28%;"></div></div>
+                </div>
+                <span class="contrib-name">Graziela</span>
+              </div>
+
+              <div class="contrib-group">
+                <div class="contrib-bars">
+                  <div class="c-col"><span class="c-val">2</span><div class="c-bar c-pr" style="height: 11%;"></div></div>
+                  <div class="c-col"><span class="c-val">1</span><div class="c-bar c-rev" style="height: 6%;"></div></div>
+                  <div class="c-col"><span class="c-val">4</span><div class="c-bar c-iss" style="height: 22%;"></div></div>
+                </div>
+                <span class="contrib-name">Yris</span>
+              </div>
+
+              <div class="contrib-group">
+                <div class="contrib-bars">
+                  <div class="c-col"><span class="c-val">0</span><div class="c-bar c-pr c-zero" style="height: 0%;"></div></div>
+                  <div class="c-col"><span class="c-val">0</span><div class="c-bar c-rev c-zero" style="height: 0%;"></div></div>
+                  <div class="c-col"><span class="c-val">4</span><div class="c-bar c-iss" style="height: 22%;"></div></div>
+                </div>
+                <span class="contrib-name">Letícia</span>
+              </div>
+            </div>
+          </div>
+        
         </div>
       </div>
     </section>

@@ -1,36 +1,33 @@
-// Troca de abas na seção Engenharia & Código
 const tabButtons = document.querySelectorAll(".tab-btn");
 const tabPanels = document.querySelectorAll(".code-panel");
 
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     const target = btn.dataset.tab;
-
     tabButtons.forEach((b) => {
       b.classList.remove("active");
       b.setAttribute("aria-selected", "false");
     });
     tabPanels.forEach((p) => p.classList.remove("active"));
-
     btn.classList.add("active");
     btn.setAttribute("aria-selected", "true");
     document.getElementById(`tab-${target}`).classList.add("active");
   });
 });
 
-// Botão para reiniciar o protótipo interativo na 1ª abertura
 const reloadBtn = document.getElementById("btn-reload-proto");
 const protoIframe = document.getElementById("proto-iframe");
 
-reloadBtn.addEventListener("click", () => {
-  protoIframe.src = `prototipo/index.html?intro=1&t=${Date.now()}`;
-});
+if (reloadBtn && protoIframe) {
+  reloadBtn.addEventListener("click", () => {
+    protoIframe.src = `prototipo/index.html?intro=1&t=${Date.now()}`;
+  });
+}
 
-// Destaque automático do link ativo na barra de navegação
 const sections = document.querySelectorAll("main section[id]");
 const navLinks = document.querySelectorAll(".nav-links a");
 
-const observer = new IntersectionObserver(
+const navObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -44,22 +41,20 @@ const observer = new IntersectionObserver(
   { rootMargin: "-40% 0px -55% 0px" }
 );
 
-sections.forEach((sec) => observer.observe(sec));
-// === MOTION DESIGN: BARRA DE PROGRESSO ===
+sections.forEach((sec) => navObserver.observe(sec));
+
 const progressBar = document.createElement("div");
 progressBar.className = "scroll-progress";
 document.body.prepend(progressBar);
 
 window.addEventListener("scroll", () => {
-  const scrollTop = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  const percent = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
   progressBar.style.width = `${percent}%`;
 });
 
-// === MOTION DESIGN: SCROLL REVEAL ===
 const revealTargets = document.querySelectorAll(
-  ".card, .arch-box, .ux-item, .team-card, .highlight-box, .media-slot, .video-slot, .phone-frame"
+  ".rn-card, .table-wrapper, .svg-arch-wrapper, .ux-item, .phone-frame, .print-card, .case-box, .challenge-card, .team-card, .review-hub, .contrib-card"
 );
 
 revealTargets.forEach((el) => el.classList.add("reveal"));
@@ -78,29 +73,24 @@ const revealObserver = new IntersectionObserver(
 
 revealTargets.forEach((el) => revealObserver.observe(el));
 
-// === MOTION 3D: TILT INTERATIVO NOS CARDS E CELULAR ===
-const tiltElements = document.querySelectorAll(".card, .arch-box, .team-card, .phone-frame");
+function applyTilt3D(selector, maxTilt) {
+  document.querySelectorAll(selector).forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const rect = el.getBoundingClientRect();
+      const rotateX = ((e.clientY - rect.top - rect.height / 2) / (rect.height / 2)) * -maxTilt;
+      const rotateY = ((e.clientX - rect.left - rect.width / 2) / (rect.width / 2)) * maxTilt;
+      el.style.transform = `perspective(950px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.01)`;
+    });
 
-tiltElements.forEach((el) => {
-  el.addEventListener("mousemove", (e) => {
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const maxTilt = el.classList.contains("phone-frame") ? 6 : 8;
-    const rotateX = ((y - centerY) / centerY) * -maxTilt;
-    const rotateY = ((x - centerX) / centerX) * maxTilt;
-
-    el.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.01)`;
+    el.addEventListener("mouseleave", () => {
+      el.style.transform = "perspective(950px) rotateX(0deg) rotateY(0deg) scale(1)";
+    });
   });
+}
 
-  el.addEventListener("mouseleave", () => {
-    el.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)";
-  });
-});
+applyTilt3D(".phone-frame", 5);
+applyTilt3D(".team-card, .review-hub", 4);
 
-// === SIMULADOR ANIMADO DE CÁLCULO (RN10-RN15) ===
 const problemaSection = document.getElementById("problema");
 const ruleChips = Array.from(document.querySelectorAll(".radar-chip[data-rn]"));
 const radarTrigger = document.getElementById("radar-trigger");
@@ -189,7 +179,6 @@ function runCycle() {
   const seq2 = ["RN01", "RN02", "RN03", "RN05", "RN07"];
   let t = 0;
 
-  // Cenário 1: Atenção (65)
   activeRns = [];
   renderCalculation();
 
@@ -201,14 +190,12 @@ function runCycle() {
     }, t);
   });
 
-  // Pausa para explicar o cenário 1
   t += 3500;
   schedule(() => {
     activeRns = [];
     renderCalculation();
   }, t);
 
-  // Cenário 2: Negativo travado em 0 (RN11)
   t += 600;
   seq2.forEach((rn) => {
     t += 650;
@@ -218,14 +205,12 @@ function runCycle() {
     }, t);
   });
 
-  // Pausa para explicar o cenário 2
   t += 4000;
   schedule(() => {
     activeRns = [];
     renderCalculation();
   }, t);
 
-  // Pausa em Seguro (100) e reinicia o loop
   t += 2200;
   schedule(() => {
     runCycle();
@@ -236,9 +221,7 @@ function startAutoLoop(initialDelay = 1200) {
   if (isLoopRunning || manualOverride) return;
   isLoopRunning = true;
   renderCalculation();
-  schedule(() => {
-    runCycle();
-  }, initialDelay);
+  schedule(() => runCycle(), initialDelay);
 }
 
 function stopAutoLoop() {
@@ -247,75 +230,76 @@ function stopAutoLoop() {
   renderCalculation();
 }
 
-// Liga quando a seção entra na tela e desliga ao sair
-const calcObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        startAutoLoop(1200);
-      } else {
-        stopAutoLoop();
-        manualOverride = false;
-      }
-    });
-  },
-  { threshold: 0.3 }
-);
-
 if (problemaSection) {
+  const calcObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          startAutoLoop(1200);
+        } else {
+          stopAutoLoop();
+          manualOverride = false;
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
   calcObserver.observe(problemaSection);
 }
 
-// Clique manual nos cards pausa o loop
 ruleChips.forEach((chip) => {
   chip.addEventListener("click", () => {
     manualOverride = true;
     stopAutoLoop();
     const rn = chip.dataset.rn;
-    if (activeRns.includes(rn)) {
-      activeRns = activeRns.filter((item) => item !== rn);
-    } else {
-      activeRns.push(rn);
-    }
+    activeRns = activeRns.includes(rn)
+      ? activeRns.filter((item) => item !== rn)
+      : [...activeRns, rn];
     renderCalculation();
   });
 });
 
-// Clique no círculo alterna entre pausar e retomar o loop
-radarTrigger.addEventListener("click", () => {
-  if (isLoopRunning) {
-    manualOverride = true;
-    stopAutoLoop();
-  } else {
+if (radarTrigger) {
+  radarTrigger.addEventListener("click", () => {
+    if (isLoopRunning) {
+      manualOverride = true;
+      stopAutoLoop();
+    } else {
+      manualOverride = false;
+      startAutoLoop(300);
+    }
+  });
+}
+
+if (btnResetCalc) {
+  btnResetCalc.addEventListener("click", () => {
     manualOverride = false;
-    startAutoLoop(300);
-  }
-});
-
-// Botão Limpar zera e retoma o modo automático
-btnResetCalc.addEventListener("click", () => {
-  manualOverride = false;
-  stopAutoLoop();
-  activeRns = [];
-  startAutoLoop(1000);
-});
-
-// === TILT 3D INTERATIVO NA TABELA COMPARATIVA ===
-document.querySelectorAll('.table-wrapper').forEach((tableBox) => {
-  tableBox.addEventListener('mousemove', (e) => {
-    const rect = tableBox.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rotateX = ((y - centerY) / centerY) * -4;
-    const rotateY = ((x - centerX) / centerX) * 4;
-
-    tableBox.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.01)`;
+    stopAutoLoop();
+    activeRns = [];
+    startAutoLoop(1000);
   });
+}
 
-  tableBox.addEventListener('mouseleave', () => {
-    tableBox.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+const reviewHub = document.getElementById("reviewHub");
+const reviewStatus = document.getElementById("reviewStatus");
+
+if (reviewHub && reviewStatus) {
+  reviewHub.querySelectorAll(".rm-cell[data-info]").forEach((cell) => {
+    const show = () => { reviewStatus.textContent = cell.dataset.info; };
+    cell.addEventListener("mouseenter", show);
+    cell.addEventListener("click", show);
   });
-});
+}
+
+const contribCard = document.getElementById("contribCard");
+if (contribCard) {
+  const barObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        contribCard.classList.toggle("bars-ready", entry.isIntersecting);
+      });
+    },
+    { threshold: 0.25 }
+  );
+  barObserver.observe(contribCard);
+}
